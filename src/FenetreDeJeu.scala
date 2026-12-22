@@ -34,7 +34,7 @@ class FenetreDeJeu(x: Int, y : Int) {
       }
     }
     }
-
+prout
     // This will handle the mouse
     gameWindow.addMouseListener(new MouseAdapter() {
       override def mouseClicked(e: MouseEvent): Unit = {
