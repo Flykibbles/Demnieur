@@ -1,36 +1,36 @@
+import hevs.graphics.FunGraphics
+
 import java.awt.Color
 import java.awt.event.{MouseAdapter, MouseEvent}
 
-class FenetreDeJeu(x: Int, y : Int) {
+class ZaWarudo(x: Int, y : Int) {
 
   // Let's make a window
-  val gameWindow = new FunGraphics(x, y, "Extrême Démineur")
+  val gameWindow : FunGraphics = new FunGraphics(x, y, "Extrême Démineur")
 
-  var totalWindow : Array[Array[Color]] = Array.ofDim[Color](x,y)
+  var totalWindow : Array[Array[Color]] = Array.ofDim[Color](10,10)
 
-  for(a <- 0 to x){
-    for(b <- 0 to y){
+  val stepX: Int = x / 10
+  val stepY: Int = y / 10
+
+  for(a <- 0 until x){
+    for(b <- 0 until y){
 
     }
   }
 
-  var redSquare : Array[Array[Color]] = Array.ofDim[Color](x,y)
-  var blueSquare : Array[Array[Color]] = Array.ofDim[Color](x,y)
-
   def fastDrawSquare(cx: Int, cy: Int): Unit = {
-    val stepX: Int = x / 10
-    val stepY: Int = y / 10
-
-    for (i <- 0 until stepX) {
-      for (o <- 0 until stepY) {
+    for (i <- 0 until 10) {
+      for (o <- 0 until 10) {
 
         if ((i + o) % 2 == 0) {
           gameWindow.setColor(Color.RED)
-          redSquare(i)(o)
+          totalWindow(i)(o) = Color.RED
         } else {
           gameWindow.setColor(Color.BLUE)
+          totalWindow(i)(o) = Color.BLUE
         }
-        gameWindow.drawFillRect(i * stepX, o * stepY, stepX, stepY)
+        gameWindow.drawFillRect(o * stepX, i * stepY, stepX, stepY)
       }
     }
     }
@@ -38,11 +38,19 @@ class FenetreDeJeu(x: Int, y : Int) {
     // This will handle the mouse
     gameWindow.addMouseListener(new MouseAdapter() {
       override def mouseClicked(e: MouseEvent): Unit = {
-        val event = e
+        val event: MouseEvent = e
 
         // Get the mouse position from the event
         val posx = event.getX
         val posy = event.getY
+
+        val col = posx / stepX
+        val row = posy / stepY
+
+        println(s"Colonne : $col")
+        println(s"Ligne : $row")
+
+        println(totalWindow(row)(col).toString)
 
         println(s"Mouse position $posx - $posy")
 
